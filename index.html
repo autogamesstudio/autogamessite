@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autogames | Resmi Oyun Stüdyosu</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #0f0f0f;
+            --text-main: #ffffff;
+            --text-muted: #a3a3a3;
+            --border-color: #262626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background-color: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .header-logo-img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 8% 80px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #000000;
+        }
+
+        .hero-logo {
+            max-width: 460px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 580px;
+            margin: 0 auto 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 34px;
+            background: linear-gradient(180deg, #ffffff 0%, #b3b3b3 100%);
+            color: #000000;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 6px;
+            transition: transform 0.2s, filter 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 80px 8%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-left: 4px solid #ffffff;
+            padding-left: 15px;
+        }
+
+        .featured-game {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .game-visual {
+            flex: 1 1 400px;
+            min-height: 300px;
+            background: radial-gradient(circle at center, #222222 0%, #0d0d0d 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .game-visual span {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #ffffff;
+        }
+
+        .game-visual small {
+            color: #888888;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .game-details {
+            flex: 1 1 400px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .game-tag {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.75rem;
+            padding: 5px 12px;
+            background-color: #1f1f1f;
+            color: var(--text-main);
+            border: 1px solid #333333;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .game-details h3 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .game-details p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+            color: #d4d4d4;
+            font-size: 0.95rem;
+        }
+
+        .features-list li {
+            margin-bottom: 8px;
+        }
+
+        .about-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 8%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .game-visual { border-right: none; border-bottom: 1px solid var(--border-color); }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-link">
+            <img id="topLogo" src="logo.png" alt="AUTOGAMES" class="header-logo-img" onerror="resimDene(this)">
+        </a>
+        <nav>
+            <a href="#oyun">TROY</a>
+            <a href="#hakkimizda">Stüdyo Hakkında</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img id="mainLogo" src="logo.png" alt="AUTOGAMES" class="hero-logo" onerror="resimDene(this)">
+        <p>Bağımsız oyun geliştirme stüdyosu. İlk projemiz TROY ile yeni dünyaları keşfetmeye hazır olun.</p>
+        <a href="#oyun" class="btn">TROY'u İncele</a>
+    </section>
+
+    <section id="oyun" class="section">
+        <h2 class="section-title">Oyunumuz</h2>
+        <div class="featured-game">
+            <div class="game-visual">
+                <span>TROY</span>
+                <small>AUTOGAMES ORİJİNAL YAPIMI</small>
+            </div>
+            <div class="game-details">
+                <span class="game-tag">PC / Çoklu Dil Desteği</span>
+                <h3>TROY</h3>
+                <p>Gelişmiş atmosfer efektleri, gerçekçi dalga fizikleri ve çoklu dil desteğiyle tasarlanan sürükleyici oyun deneyimi.</p>
+                <ul class="features-list">
+                    <li>✔ Çoklu Dil Desteği (Türkçe, İngilizce, Almanca, Rusça, Fransızca, İspanyolca)</li>
+                    <li>✔ Gelişmiş Atmosfer ve Su Grafikleri</li>
+                    <li>✔ Autogames Güvencesiyle Doğrudan Erişim</li>
+                </ul>
+                <div>
+                    <a href="#" class="btn" onclick="alert('TROY indirme linki çok yakında burada olacak!')">Oyunu İndir / Oyna</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkimizda" class="section">
+        <h2 class="section-title">Stüdyo Hakkında</h2>
+        <div class="about-box">
+            <p><strong>Autogames</strong>, oyunculara kaliteli ve özgün oyun deneyimleri sunmak amacıyla kurulan bağımsız bir oyun geliştirme stüdyosudur. İlk projemiz <strong>TROY</strong> ile başladığımız bu yolculukta, oyunlarımızı sürekli geliştiriyor ve yeni dillerle dünyanın dört bir yanındaki oyunculara ulaştırıyoruz.</p>
+        </div>
+    </section>
+
+    <footer id="iletisim">
+        <p>&copy; 2027 Autogames. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        function resimDene(img) {
+            if (!img.dataset.step) {
+                img.dataset.step = "1";
+                img.src = "logo.jpg";
+            } else if (img.dataset.step === "1") {
+                img.dataset.step = "2";
+                img.src = "logo.jpeg";
+            } else if (img.dataset.step === "2") {
+                img.dataset.step = "3";
+                img.src = "logo.webp";
+            } else {
+                img.onerror = null;
+            }
+        }
+    </script>
+
+</body>
+</html>
